@@ -8,7 +8,7 @@ const routes = require('./src/routes/router');
 
 const app = express();
 
-app.use(cors({ origin: process.env.CLIENT_URL || '*' }));
+app.use(cors({ origin: (process.env.CLIENT_URL || '*').replace(/\/$/, '') }));
 app.use(express.json());
 app.use('/notes-files', express.static(path.join(__dirname, 'notes')));
 
